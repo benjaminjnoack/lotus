@@ -6,3 +6,13 @@ version's release notes: write it for people who play the pedal
 ([flowerbox/docs/releasing.md](flowerbox/docs/releasing.md)).
 
 ## [Unreleased]
+
+A mono guitar pedal of time and space: a tape echo and a plate reverb in one.
+
+- **Three orders** on SW1: delay (echoes that reverberate), bloom (echoes that
+  open into reverberation) and reverb (reverberation that echoes). Changing
+  order keeps the tail.
+- **Every knob works on both:** decay (0.3 to 10 s, then runaway in the last
+  tenth: turn the level down before trying it), space, time (40 ms to 1 s, or
+  up to 2 s by tapping FSW1) and tone, with mix and level.
+- Every control can also be set over USB.

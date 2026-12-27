@@ -1,32 +1,101 @@
 # lotus
 
-An effect for the Daisy
+A mono guitar pedal of time and space for the Daisy
 [Seed3](https://daisy.audio/products/seed3) in the
-[Seed3 Pedal dev kit](https://daisy.audio/products/seed3-development-kit-pedal) on flowerbox, started from flowerbox
-v0.1.0-4-gc345d7b on 2026-12-27. What it does: (to be written).
+[Seed3 Pedal dev kit](https://daisy.audio/products/seed3-development-kit-pedal):
+a tape echo and a plate reverb as one effect, put together in three ways by
+SW1. The echo comes from
+[perennial](https://github.com/benjaminjnoack/perennial), the plate from
+[verb-garden](https://github.com/benjaminjnoack/verb-garden). Started from
+flowerbox v0.1.0-4-gc345d7b on 2026-12-27.
+
+| SW1 | Order | |
+|---|---|---|
+| Blue | **delay** | The space is far away. The note stays dry; its echoes come back reverberating |
+| Green | **bloom** | Echo becomes space. The first echo is clear, and each repeat opens wider until they run together |
+| Red | **reverb** | You are inside the space. The note reverberates at once, and all of that echoes |
+
+## How it works
+
+Reverberation is echoes, too many and too close together to tell apart. So
+one set of knobs works on both: how long, how far away, and how much of it is
+echo or space.
+
+**Swapping a delay and a reverb changes almost nothing:** both are linear, so
+either order gives the same sound, apart from the tape's saturation and
+wobble. The orders here differ in what is heard. With c and s the cosine and
+sine of Space:
+
+| | Into the plate | Into the tape | Heard, before Tone and Mix |
+|---|---|---|---|
+| delay | tape | input | c · tape + s · plate |
+| bloom | nothing | input | tape |
+| reverb | input | c · input + s · plate | tape + s · plate |
+
+In **bloom** the tape feeds back through six allpass filters in series, 40% of
+the delay time long (150 ms at most). An allpass spreads sound in time without
+making any frequency louder, so the loop doesn't howl. The filters' mean
+delay is taken off the tape's, so the echoes stay on the beat.
+
+Everything runs all the time and SW1 only moves the gains, in 20 ms, so
+changing order keeps the echoes and the tail. **With Space fully down all
+three orders are the same tape echo.** No modules from DaisySP's LGPL part.
 
 ## Controls
 
+Every knob works on both the echo and the reverb, in every order.
+
 | Control | Function |
 |---------|----------|
-| Knobs VR1-VR6 | (to be designed; remote names in `effect.cpp`) |
-| Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass |
+| Knob 1 (VR1) | Level while the effect is on, dry and wet together: silent fully down, 0 dB at noon, +12 dB fully up. The output is clean up to 1.0 V peak and limited to 1.5 V. As the other pedals |
+| Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = echo and reverb only. Equal-power |
+| Knob 3 (VR3) | Decay: how long it all lasts, 0.3 s to 10 s (RT60), log scale. Turning the time doesn't change it. **It runs away in the last tenth:** the echo feeds itself, even from the noise, and sounds until you turn VR3 down or switch the effect off |
+| Knob 4 (VR4) | Space: from separate echoes (fully down) to reverberation (fully up) |
+| Knob 5 (VR5) | Time: how far away the walls are. The echo comes after 40 ms to 1 s, log scale, 200 ms at noon, and the plate or the bloom grows with it. Bends the pitch when turned |
+| Knob 6 (VR6) | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
+| Footswitch FSW1 | Tap tempo: two or more taps, 40 ms to 2 s apart, set the time. VR5 takes over again when turned |
+| Toggle SW1 (3-position) | Order: delay (lever towards the USB-C ports) / bloom (centre) / reverb (away from them) |
+| Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass. Bypass cuts everything and stops a runaway |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
 | LED1 (red) | Lit while the effect is on |
+| LED2 (RGB) | Order: blue delay, green bloom, red reverb. It dips once per delay time, if that is 100 ms or more |
 | Seed3 user LED (on the module) | Remote-control traffic |
 
-Connections: guitar into IN LEFT (J2); OUT LEFT (J3) and OUT RIGHT (J5).
-9 V centre-negative supply on the barrel jack. Seed3's own USB-C for
-flashing only.
+Connections: guitar into IN LEFT (J2); OUT LEFT (J3) and OUT RIGHT (J5)
+carry the same signal. 9 V centre-negative supply on the barrel jack.
+Seed3's own USB-C only to install the bootloader.
+
+**Where to put it:** not in the loop of a noise suppressor such as the BOSS
+NS-2. The gate mutes the pedal's output while the tail goes on inside it, so
+it comes back when the gate opens for the next note (heard on verb-garden).
+
+Keep the amp off while powering, restarting or flashing the pedal
+([flowerbox/docs/pedal-kit.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/pedal-kit.md)).
 
 ## Remote control
 
-Over USB serial on the kit's J7, SW2 on remote. Commands: `id`, `mode`,
-`get`, `set <knob> <0..1>`, `set fx on|off`, `stream <hz>`, `help`
-([flowerbox/docs/remote-control.md](flowerbox/docs/remote-control.md)).
+Over USB serial on the kit's J7, SW2 on remote
+([flowerbox/docs/remote-control.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/remote-control.md)).
+
+| Command | Effect |
+|---------|--------|
+| `id`, `mode`, `get`, `stream <hz>`, `cpu`, `help` | As in flowerbox |
+| `set <knob> <0..1>` | `level`, `mix`, `decay`, `space`, `time` or `tone` |
+| `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
+| `set order delay\|bloom\|reverb` | Order (SW1's job in local mode) |
+| `set tap a\|b` | Each change is one tap (FSW1's job in local mode). After tapping, `time` counts again once it moves by more than 0.02 |
 
 ```sh
 .venv/bin/python flowerbox/tools/bench/pedal_remote.py get
+```
+
+## On the computer
+
+`sim/` runs the pedal's own `effect.cpp` without a pedal (needs `g++`):
+
+```sh
+.venv/bin/python -m pytest -q sim    # what the README promises, about 7 s
+.venv/bin/python sim/render.py       # a plucked phrase, as WAVs in build/renders/
 ```
 
 ## Versions
@@ -52,6 +121,22 @@ bench setup in [flowerbox/docs/testing.md](flowerbox/docs/testing.md).
 See [flowerbox/docs/flashing.md](flowerbox/docs/flashing.md). To move to a
 newer flowerbox: `flowerbox/tools/update.sh`.
 
+## Layout
+
+| Path | What |
+|------|------|
+| `effect.cpp` | Knob names, the `order` and `tap` settings, tap tempo, how the parts are put together, LED2 in `UpdateUi` |
+| `tape.cpp`, `tape.h` | The tape echo, with its loop open |
+| `plate.cpp`, `plate.h` | Dattorro's plate, with a size |
+| `diffuser.cpp`, `diffuser.h` | The allpasses in bloom's loop |
+| `dsp.h` | Delay line, allpass, filter and sine they use |
+| `sim/` | The effect on the computer: checks and listening examples |
+| `Makefile` | `TARGET`, the extra sources; includes `flowerbox/pedal.mk` |
+| `flowerbox/` | flowerbox, pinned |
+| `tests/` | Bench tests, run by `make test` |
+| `CHANGELOG.md`, `STATUS.md` | What changed in each version; the dated log of what was tried on hardware |
+| `bench/` | This pedal's captures and `MANIFEST.md` |
+
 ## Status
 
 What was tried on hardware and what happened, dated: [STATUS.md](STATUS.md).
@@ -61,4 +146,3 @@ What was tried on hardware and what happened, dated: [STATUS.md](STATUS.md).
 MIT: [LICENSE](LICENSE). [flowerbox](https://github.com/benjaminjnoack/flowerbox/blob/main/LICENSE) is MIT too. The
 libraries it brings keep their own licenses: libDaisy and DaisySP are MIT,
 and libDaisy includes ST and Arm code under their own terms.
-Modules from DaisySP-LGPL, if the effect uses any, are LGPL-2.1.

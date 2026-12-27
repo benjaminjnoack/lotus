@@ -122,7 +122,7 @@ def test_reverb_at_once(pedal, bench, check):
     pedal.set("decay", 0.4)
     pedal.set("time", ms_knob(300))
     time.sleep(1.5)
-    for order, limits in (("delay", (-90, -45)), ("bloom", (-90, -45)), ("reverb", (-40, -10))):
+    for order, limits in (("delay", (-90, -50)), ("bloom", (-90, -50)), ("reverb", (-26, -15))):
         pedal.set("order", order)
         env, fs = envelope(bench.dev, 3.0, periods=2)
         gap = env[int(0.08 * fs):int(0.27 * fs)]
@@ -145,10 +145,10 @@ def test_bloom_opens(pedal, bench, check):
         e = env[w] ** 2 / np.sum(env[w] ** 2)
         centre = np.sum(e * t[w])
         width.append(np.sqrt(np.sum(e * (t[w] - centre) ** 2)))
-        check(f"echo_{n}_late_ms", centre - 300 * n, -40, 40)
-    check("width_1_ms", width[0], 0, 12)
-    check("width_2_ms", width[1], 15, 60)
-    check("width_3_ms", width[2], width[1], 90)
+        check(f"echo_{n}_late_ms", centre - 300 * n, -15, 15)
+    check("width_1_ms", width[0], 0, 6)
+    check("width_2_ms", width[1], 28, 48)
+    check("width_3_ms", width[2], 55, 90)
 
 
 def capture(dev, seconds):
@@ -185,7 +185,7 @@ def test_decay(pedal, noise, check, order, ms):
     pedal.set("time", ms_knob(ms))
     noise.play(200, 1000)
     time.sleep(3)
-    check("rt60_s", rt60(noise.dev, 2.0), *(np.array([0.6, 1.45]) * rt60_s(0.5)))
+    check("rt60_s", rt60(noise.dev, 2.0), *(np.array([0.8, 1.45]) * rt60_s(0.5)))
 
 
 @pytest.mark.parametrize("order", ORDERS)
@@ -203,7 +203,7 @@ def test_runaway(pedal, bench, check, order):
         x, _ = capture(bench.dev, 0.5)
         peaks.append(np.max(np.abs(x)))
         time.sleep(1)
-    check("peak_v", peaks[1], 0.1, 1.2)
+    check("peak_v", peaks[1], 0.25, 0.8)
     check("growth", peaks[1] / peaks[0], 0.6, 1.6)
     pedal.set("fx", "off")
     time.sleep(1.5)
@@ -299,8 +299,8 @@ def test_echo_filters(pedal, noise, check):
     def treble(p):
         return db((p / dry)[f > 5000].mean() / (p / dry)[(f > 400) & (f < 2000)].mean())
 
-    check("treble_200ms_db", treble(echo), -6, -4)
-    check("treble_40ms_db", treble(short), -4, -1)
+    check("treble_200ms_db", treble(echo), -5.8, -4.2)
+    check("treble_40ms_db", treble(short), -3.4, -1.8)
 
 
 @pytest.mark.parametrize("space", [0.5, 1.0])
@@ -316,7 +316,7 @@ def test_loudness(pedal, noise, check, space):
     pedal.set("fx", "off")
     dry = noise.power().sum()
     for order in ORDERS:
-        check(f"{order}_db", db(got[order] / dry), -3.5, 2)
+        check(f"{order}_db", db(got[order] / dry), -3, 0.8)
 
 
 def test_tone(pedal, noise, check):
@@ -397,4 +397,4 @@ def test_cpu_load(pedal, check):
     """Everything runs all the time, whatever the order."""
     pedal.set("space", 1.0)
     time.sleep(2.1)  # a full averaging window
-    check("load_pct", float(pedal.cpu()["load"].rstrip("%")), 0, 50)
+    check("load_pct", float(pedal.cpu()["load"].rstrip("%")), 0, 45)

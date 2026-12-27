@@ -106,8 +106,7 @@ constexpr float kMinRt60     = 0.3f;
 constexpr float kMaxRt60     = 10.0f;
 constexpr float kRunawayFrom = 0.9f;
 constexpr float kMaxLoopGain = 1.05f;
-// Meanwhile the plate's RT60 goes back down to this: at 10 s it adds a steady
-// tone up to 1.2 V at J3 (delay, level at noon; bench, 2026-12-27).
+// Meanwhile the plate's RT60 goes back down to this.
 constexpr float kRunawayRt60 = 2.0f;
 // In reverb the plate dies away sooner than the echoes of it, or it would
 // cover them.
@@ -123,6 +122,11 @@ constexpr float kPlateLowCutHz = 100.0f;
 constexpr float kFullScaleVolts = 2.94f;
 constexpr float kLevelKnee      = 1.0f / kFullScaleVolts;
 constexpr float kLevelMax       = 1.5f / kFullScaleVolts;
+// The plate saturates towards this, like the tape. A steady tone adds up in
+// it: without this, a runaway or a long decay came to 0.8 to 1.2 V at J3 with
+// the level at noon (delay; bench, 2026-12-27). Normal playing, 0.15 V, stays
+// almost clean.
+constexpr float kPlateMax = 0.7f / kFullScaleVolts;
 
 float          level     = 1.0f; // output level (VR1)
 float          dry_gain  = 1.0f; // equal-power mix (VR2)
@@ -305,7 +309,8 @@ float Process(float in)
     const float echo     = tape.Heard();
     const float repeat   = diffuser.Process(tape.Early(diffuser.Delay()), gate * b * diffusion);
     const float to_plate = plate_low_cut.High(d * gate * echo + r * x);
-    const float cloud    = to_space * plate.Process(to_plate, gate);
+    const float cloud
+        = to_space * kPlateMax * SoftClip(plate.Process(to_plate, gate) / kPlateMax);
 
     tape.Write((d + b + r * to_echo) * x + gate * (r * cloud + loop_gain * repeat));
 

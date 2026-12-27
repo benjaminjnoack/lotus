@@ -1,3 +1,5 @@
+<p align="center"><img src="images/lotus.svg" alt="A big smiling lotus on a pond at dusk, with rings spreading out from it and melting into the water; behind it a sleepy blue bud in the mist, beside it a rosy red lotus" width="100%"></p>
+
 # lotus
 
 A mono guitar pedal of time and space for the Daisy
@@ -156,6 +158,7 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 | `tests/` | Bench tests, run by `make test` |
 | `CHANGELOG.md`, `STATUS.md` | What changed in each version; the dated log of what was tried on hardware |
 | `bench/` | This pedal's captures and `MANIFEST.md` |
+| `images/` | The README banner, `lotus.svg`, and a 640×360 crop of it, `lotus-640x360.png` |
 | `garden/` | The texts for the Daisy Community Garden |
 
 ## Possible enhancements

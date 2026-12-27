@@ -19,3 +19,14 @@ anything not recorded at the time as such.
 (scope.py)" below. Add a hand-written section (date, common setup, then a
 table) for screenshots and other instrument files.
 
+## Script captures (scope.py)
+
+Rows appended by the script. "Setup" refers to the standard setup in
+docs/bench.md unless it says otherwise; the
+firmware column is the repo HEAD at capture time, not a check of what
+was flashed, unless it says "reported over J7". Add knob positions
+and readings to "Note".
+
+| File | Firmware | Mode / signal | Capture | Results | Setup | Note |
+|------|----------|---------------|---------|---------|-------|------|
+| `2026-12-27-1223-test-results.csv` | flashed: lotus a527461 built Dec 27 2026 12:22:59 app=sram flowerbox=v0.1.0-4-gc345d7b (reported over J7) | make test (docs/testing.md) | measured values and limits, no waveforms | 22 passed | standard (docs/bench.md) | Pedal state and cpu read after the run, with the controls put back. Pedal state t=11381 mode=remote fx=off vr1=0.544 vr2=0.295 vr3=0.359 vr4=0.939 vr5=0.019 vr6=0.731 \| phys fx=off knobs=0.544,0.296,0.359,0.939,0.019,0.731 cpu block=2244 avg=2241 max=2429 fx=979 period=479812 load=0.467% peak=0.506% |

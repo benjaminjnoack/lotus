@@ -1,4 +1,4 @@
-<p align="center"><img src="images/lotus.svg" alt="A big smiling lotus on a pond at dusk, with rings spreading out from it and melting into the water; behind it a sleepy blue bud in the mist, beside it a rosy red lotus" width="100%"></p>
+<p align="center"><img src="images/lotus.svg" alt="A smiling lotus in the middle of a pond in the rain, seen from straight above: rings from the raindrops spread and cross each other among lily pads, two small blue and red lotuses and a pair of koi" width="100%"></p>
 
 # lotus
 

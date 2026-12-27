@@ -106,6 +106,9 @@ constexpr float kMinRt60     = 0.3f;
 constexpr float kMaxRt60     = 10.0f;
 constexpr float kRunawayFrom = 0.9f;
 constexpr float kMaxLoopGain = 1.05f;
+// Meanwhile the plate's RT60 goes back down to this: at 10 s it adds a steady
+// tone up to 1.2 V at J3 (delay, level at noon; bench, 2026-12-27).
+constexpr float kRunawayRt60 = 2.0f;
 // In reverb the plate dies away sooner than the echoes of it, or it would
 // cover them.
 constexpr float kNearSpace = 0.5f;
@@ -270,10 +273,15 @@ void SetParams(const Params& p)
     const float decay = k[KNOB_DECAY];
     const float rt60  = KnobToLog(fminf(decay / kRunawayFrom, 1.0f), kMinRt60, kMaxRt60);
     float gain = powf(10.0f, -3.0f * tape.Delay() / (lotus::kSampleRate * rt60));
+    float plate_rt60 = order == REVERB ? kNearSpace * rt60 : rt60;
     if(decay > kRunawayFrom)
-        gain += (kMaxLoopGain - gain) * (decay - kRunawayFrom) / (1.0f - kRunawayFrom);
+    {
+        const float over = (decay - kRunawayFrom) / (1.0f - kRunawayFrom);
+        gain += (kMaxLoopGain - gain) * over;
+        plate_rt60 = KnobToLog(over, plate_rt60, kRunawayRt60);
+    }
     loop_gain = gain * tape.Makeup();
-    plate.SetRt60(order == REVERB ? kNearSpace * rt60 : rt60);
+    plate.SetRt60(plate_rt60);
 
     // VR6: tone. Fully down = dark (800 Hz), fully clockwise = bright (12 kHz).
     tone.SetFreq(KnobToLog(k[KNOB_TONE], 800.0f, 12000.0f));

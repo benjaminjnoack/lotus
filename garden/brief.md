@@ -1,0 +1,1 @@
+Echo and reverb as one effect in a mono guitar pedal for the Daisy Seed3 Pedal dev kit: echoes that reverberate, echoes that bloom into space, or a space that echoes.

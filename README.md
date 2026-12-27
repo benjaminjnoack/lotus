@@ -156,6 +156,7 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 | `tests/` | Bench tests, run by `make test` |
 | `CHANGELOG.md`, `STATUS.md` | What changed in each version; the dated log of what was tried on hardware |
 | `bench/` | This pedal's captures and `MANIFEST.md` |
+| `garden/` | The texts for the Daisy Community Garden |
 
 ## Possible enhancements
 

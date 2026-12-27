@@ -9,3 +9,35 @@ commit, what was tried and what happened, with links to the captures in
   place of perennial 1.0.0, standard setup, no amp. `make test`: 22 passed;
   gain +0.20 dB, THD 0.07%, noise 0.21 mV rms
   ([results](bench/2026-12-27-1223-test-results.csv), [manifest](bench/MANIFEST.md)).
+- 2026-12-27 12:26-12:55: **the echo, plate and bloom on the bench**, flashed
+  over J7, standard setup, no amp. 6d200fc first, then 3202619, then 0d22b9e.
+  - `make test` on 0d22b9e: 52 passed
+    ([results](bench/2026-12-27-1243-test-results.csv)), and again in a repeat
+    (not saved). Load 38%, no late blocks. With Space down the orders' echoes
+    are the same within a few percent. Between the note and its first echo,
+    300 ms, reverb is at -21 dB and the other two at -60. Bloom's echoes at
+    300 ms are 3, 38 and 72 ms wide (rms) and on the beat within 6 ms.
+    RT60 for 2.1 s asked: delay 2.5 to 2.7, bloom 2.1 to 2.2, reverb 2.1 to 2.2,
+    at 60 and 300 ms.
+  - **The delay order was too loud at first:** 1.19 V in a runaway with the
+    level at noon (6d200fc), 0.95 V with a shorter plate decay there
+    (3202619, [results](bench/2026-12-27-1235-test-results.csv)). The plate
+    now saturates like the tape (0d22b9e).
+  - **Peak output at J3**, 0d22b9e, tone full up, 1 kHz (script not kept):
+
+    | State | delay | bloom | reverb |
+    |---|---|---|---|
+    | Bypass, 150 mV in | 0.155 V | | |
+    | All at noon, 150 mV in | 0.33 | 0.22 | 0.23 |
+    | Level noon, mix and space full, decay 0.9, 40 ms, 150 mV in | 0.67 | 0.51 | 0.53 |
+    | The same, decay full | 0.60 | 0.64 | 0.59 |
+    | Runaway, no input, level noon, mix full: worst of six settings | 0.66 | 0.52 | 0.50 |
+    | Runaway, no input, level full | 1.53 | 1.50 | 1.40 |
+    | All full, 150 mV in | 1.60 | 1.57 | 1.64 |
+
+  - **The tests can fail:** a build with nine deliberate errors failed 21 of
+    52 (not committed).
+  - Clicks: none in the simulator when changing order, switching off, or
+    turning Space, Time and Decay under a 220 Hz tone (script not kept).
+  Not checked: a guitar, an amp, how it sounds, the controls by hand, FSW1,
+  SW1's direction, the LEDs, a cold start, the 1 kHz tone in an FX loop.

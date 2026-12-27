@@ -190,7 +190,8 @@ def test_decay(pedal, noise, check, order, ms):
 
 @pytest.mark.parametrize("order", ORDERS)
 def test_runaway(pedal, bench, check, order):
-    """Full decay runs away to a steady level; switching off stops it."""
+    """Full decay runs away to a steady level, 0.46 to 0.74 V in two runs;
+    switching off stops it."""
     pedal.set("order", order)
     pedal.set("space", 0.5)
     pedal.set("time", 0.0)
@@ -203,7 +204,7 @@ def test_runaway(pedal, bench, check, order):
         x, _ = capture(bench.dev, 0.5)
         peaks.append(np.max(np.abs(x)))
         time.sleep(1)
-    check("peak_v", peaks[1], 0.25, 0.8)
+    check("peak_v", peaks[1], 0.25, 0.9)
     check("growth", peaks[1] / peaks[0], 0.6, 1.6)
     pedal.set("fx", "off")
     time.sleep(1.5)

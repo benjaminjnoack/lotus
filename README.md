@@ -49,7 +49,7 @@ Every knob works on both the echo and the reverb, in every order.
 |---------|----------|
 | Knob 1 (VR1) | Level while the effect is on, dry and wet together: silent fully down, 0 dB at noon, +12 dB fully up. The output is clean up to 1.0 V peak and limited to 1.5 V. As the other pedals |
 | Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = echo and reverb only. Equal-power |
-| Knob 3 (VR3) | Decay: how long it all lasts, 0.3 s to 10 s (RT60), log scale. Turning the time doesn't change it. **It runs away in the last tenth:** the echo feeds itself, even from the noise, and sounds until you turn VR3 down or switch the effect off |
+| Knob 3 (VR3) | Decay: how long it all lasts, 0.3 s to 10 s (RT60), log scale; about a quarter longer in delay, whose echoes die away in the plate. Turning the time hardly changes it. **It runs away in the last tenth:** the echo feeds itself, even from the noise, and sounds until you turn VR3 down or switch the effect off |
 | Knob 4 (VR4) | Space: from separate echoes (fully down) to reverberation (fully up) |
 | Knob 5 (VR5) | Time: how far away the walls are. The echo comes after 40 ms to 1 s, log scale, 200 ms at noon, and the plate or the bloom grows with it. Bends the pitch when turned |
 | Knob 6 (VR6) | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |

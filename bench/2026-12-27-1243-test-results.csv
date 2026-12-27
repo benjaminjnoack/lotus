@@ -1,0 +1,92 @@
+test,outcome,quantity,value,lo,hi
+test_bypass.py::test_bypass_tone,passed,gain_db,0.20375,0.05,0.35
+test_bypass.py::test_bypass_tone,passed,thd_pct,0.077665,0,0.15
+test_bypass.py::test_bypass_ignores_the_knobs,passed,gain_change_db,0.00040333,-0.03,0.03
+test_bypass.py::test_bypass_is_quiet,passed,noise_mv_rms,0.21426,0,0.6
+test_bypass.py::test_bypass_is_quiet,passed,dc_mv,-0.73507,-100,100
+test_remote.py::test_id,passed,,,,
+test_remote.py::test_help_lists_the_controls,passed,,,,
+test_remote.py::test_state_is_complete,passed,,,,
+test_remote.py::test_start_copies_the_hardware,passed,,,,
+test_remote.py::test_every_control_can_be_set,passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob} 1.5],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob} -0.1],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob} abc],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob}],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set fx maybe],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set nonsense 1],passed,,,,
+test_remote.py::test_bad_commands_are_refused[nonsense],passed,,,,
+test_remote.py::test_bad_commands_are_refused[cpu foo],passed,,,,
+test_remote.py::test_bad_commands_are_refused[stream 101],passed,,,,
+test_remote.py::test_bad_commands_are_refused[command9],passed,,,,
+test_remote.py::test_bad_setting_values_are_refused,passed,,,,
+test_remote.py::test_stream,passed,lines_per_s,50,45,55
+test_remote.py::test_audio_callback_keeps_up,passed,period_cycles,4.7977e+05,479000,481000
+test_remote.py::test_audio_callback_keeps_up,passed,peak_load_pct,42.479,0,90
+test_remote.py::test_audio_callback_keeps_up,passed,late_blocks,0,0,0
+test_effect.py::test_time[0.0-delay],passed,error_ms,-0.20192,-2,2
+test_effect.py::test_time[0.5-bloom],passed,error_ms,-0.24716,-2,2
+test_effect.py::test_time[1.0-reverb],passed,error_ms,-0.79404,-2,2
+test_effect.py::test_tap,passed,tapped_error_ms,-0.094235,-8,8
+test_effect.py::test_tap,passed,still_tapped_ms,0.49169,-8,8
+test_effect.py::test_tap,passed,knob_error_ms,0.31535,-2,2
+test_effect.py::test_space_down_is_the_same_echo,passed,second,0.49941,0.478689,0.558689
+test_effect.py::test_space_down_is_the_same_echo,passed,third,0.49335,0.478689,0.558689
+test_effect.py::test_space_down_is_the_same_echo,passed,delay_error,0.0060955,0,0.05
+test_effect.py::test_space_down_is_the_same_echo,passed,reverb_error,0.0048044,0,0.05
+test_effect.py::test_reverb_at_once,passed,delay_db,-62.985,-90,-50
+test_effect.py::test_reverb_at_once,passed,bloom_db,-60.882,-90,-50
+test_effect.py::test_reverb_at_once,passed,reverb_db,-20.724,-26,-15
+test_effect.py::test_bloom_opens,passed,echo_1_late_ms,-0.17045,-15,15
+test_effect.py::test_bloom_opens,passed,echo_2_late_ms,2.7316,-15,15
+test_effect.py::test_bloom_opens,passed,echo_3_late_ms,4.8463,-15,15
+test_effect.py::test_bloom_opens,passed,width_1_ms,3.0471,0,6
+test_effect.py::test_bloom_opens,passed,width_2_ms,38.469,28,48
+test_effect.py::test_bloom_opens,passed,width_3_ms,72.408,55,90
+test_effect.py::test_decay[delay-60],passed,rt60_s,2.5976,1.68366,3.05164
+test_effect.py::test_decay[delay-300],passed,rt60_s,2.6587,1.68366,3.05164
+test_effect.py::test_decay[bloom-60],passed,rt60_s,2.0829,1.68366,3.05164
+test_effect.py::test_decay[bloom-300],passed,rt60_s,2.1625,1.68366,3.05164
+test_effect.py::test_decay[reverb-60],passed,rt60_s,2.0632,1.68366,3.05164
+test_effect.py::test_decay[reverb-300],passed,rt60_s,2.2171,1.68366,3.05164
+test_effect.py::test_runaway[delay],passed,peak_v,0.68631,0.25,0.8
+test_effect.py::test_runaway[delay],passed,growth,1.0003,0.6,1.6
+test_effect.py::test_runaway[delay],passed,after_off_mv,0.31171,0,0.8
+test_effect.py::test_runaway[bloom],passed,peak_v,0.45615,0.25,0.8
+test_effect.py::test_runaway[bloom],passed,growth,0.98965,0.6,1.6
+test_effect.py::test_runaway[bloom],passed,after_off_mv,0.33476,0,0.8
+test_effect.py::test_runaway[reverb],passed,peak_v,0.4846,0.25,0.8
+test_effect.py::test_runaway[reverb],passed,growth,1.0011,0.6,1.6
+test_effect.py::test_runaway[reverb],passed,after_off_mv,0.31357,0,0.8
+test_effect.py::test_order_change_and_bypass,passed,reverb_mv,113.31,10,1000
+test_effect.py::test_order_change_and_bypass,passed,delay_mv,58.291,10,1000
+test_effect.py::test_order_change_and_bypass,passed,off_mv,0.22339,0,0.6
+test_effect.py::test_order_change_and_bypass,passed,on_again_mv,0.19769,0,0.8
+test_effect.py::test_echo_filters,passed,error_db,0.39884,0,0.7
+test_effect.py::test_echo_filters,passed,treble_200ms_db,-4.994,-5.8,-4.2
+test_effect.py::test_echo_filters,passed,treble_40ms_db,-2.68,-3.4,-1.8
+test_effect.py::test_loudness[0.5],passed,delay_db,-1.0066,-3,0.8
+test_effect.py::test_loudness[0.5],passed,bloom_db,-0.11202,-3,0.8
+test_effect.py::test_loudness[0.5],passed,reverb_db,-0.2284,-3,0.8
+test_effect.py::test_loudness[1.0],passed,delay_db,-2,-3,0.8
+test_effect.py::test_loudness[1.0],passed,bloom_db,-0.2445,-3,0.8
+test_effect.py::test_loudness[1.0],passed,reverb_db,-0.72129,-3,0.8
+test_effect.py::test_tone,passed,0_error_db,0.034822,0,0.5
+test_effect.py::test_tone,passed,0.5_error_db,0.047007,0,0.5
+test_effect.py::test_dry,passed,gain_db,-0.00021179,-0.05,0.05
+test_effect.py::test_dry,passed,thd_pct,0.076433,0,0.15
+test_effect.py::test_echo_distortion,passed,thd_pct,1.7232,0,2.5
+test_effect.py::test_level_knob,passed,0.25_db,-12.065,-12.14,-11.94
+test_effect.py::test_level_knob,passed,0.25_thd_pct,0.36006,0,0.6
+test_effect.py::test_level_knob,passed,0.5_db,6.8339e-06,-0.1,0.1
+test_effect.py::test_level_knob,passed,0.5_thd_pct,0.076294,0,0.15
+test_effect.py::test_level_knob,passed,1_db,12.032,11.94,12.14
+test_effect.py::test_level_knob,passed,1_thd_pct,0.062126,0,0.15
+test_effect.py::test_level_down_is_silent[0.0],passed,rms_v,0.00024468,0,0.002
+test_effect.py::test_level_down_is_silent[1.0],passed,rms_v,0.00024594,0,0.002
+test_effect.py::test_level_is_limited,passed,peak_v,1.5651,1,2.3
+test_effect.py::test_level_is_limited,passed,rms_v,1.4343,0.7,1.57
+test_effect.py::test_silence[delay],passed,noise_mv,0.24707,0,0.8
+test_effect.py::test_silence[bloom],passed,noise_mv,0.22744,0,0.8
+test_effect.py::test_silence[reverb],passed,noise_mv,0.24607,0,0.8
+test_effect.py::test_cpu_load,passed,load_pct,38.099,0,45

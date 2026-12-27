@@ -137,6 +137,20 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 | `CHANGELOG.md`, `STATUS.md` | What changed in each version; the dated log of what was tried on hardware |
 | `bench/` | This pedal's captures and `MANIFEST.md` |
 
+## Possible enhancements
+
+- **More wobble** (wow, flutter and drift). It is fixed at 30% of perennial's
+  full depth (`kWobble` in `tape.cpp`), a cautious choice, not a technical
+  limit. It adds up with every repeat, so short times with a long decay can
+  take the least, and it reaches the reverb in bloom and reverb. Two ways to
+  offer more, neither tried:
+  - **With Time (VR5), on a curve:** as now up to about noon, then rising to
+    perennial's full depth at 1 s. Long times repeat less often, and more
+    distant echoes would come back less steady. But a long, steady echo or a
+    short, wobbly one would not be possible.
+  - **On a button:** SW4, SW5 or FSW2, all free, stepping through low, medium
+    and full at any time setting.
+
 ## Status
 
 What was tried on hardware and what happened, dated: [STATUS.md](STATUS.md).

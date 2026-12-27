@@ -48,3 +48,10 @@ commit, what was tried and what happened, with links to the captures in
   [delay in a runaway, level at noon](bench/2026-12-27-1256-j3-delay-runaway-level-noon-1khz-150mv.png) 0.67,
   [reverb, everything full](bench/2026-12-27-1256-j3-reverb-all-full-1khz-150mv.png) 1.60
   ([manifest](bench/MANIFEST.md)). Left on the board: d89646c, bypassed.
+- 2026-12-27, by 13:49, user: **played for over half an hour in the amp's FX loop:
+  "Flawless performance."** More notes may come with time. Build not stated;
+  last flashed was d89646c. No tone or clicks were reported, but neither was
+  mentioned by name. Powered as always in the guitar rig
+  (`flowerbox/docs/bench.md`, "Guitar rig"). Orders, settings and amp settings
+  not recorded. The user asked whether the wobble could be increased: README,
+  "Possible enhancements".

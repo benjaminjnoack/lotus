@@ -41,3 +41,10 @@ commit, what was tried and what happened, with links to the captures in
     turning Space, Time and Decay under a 220 Hz tone (script not kept).
   Not checked: a guitar, an amp, how it sounds, the controls by hand, FSW1,
   SW1's direction, the LEDs, a cold start, the 1 kHz tone in an FX loop.
+- 2026-12-27 12:56, d89646c (0d22b9e's effect), 1 kHz 150 mV at J3, standard
+  setup, no amp, tone full up:
+  [bypass](bench/2026-12-27-1256-j3-bypass-1khz-150mv.png) 0.154 V peak,
+  [delay, all at noon](bench/2026-12-27-1256-j3-delay-noon-1khz-150mv.png) 0.26,
+  [delay in a runaway, level at noon](bench/2026-12-27-1256-j3-delay-runaway-level-noon-1khz-150mv.png) 0.67,
+  [reverb, everything full](bench/2026-12-27-1256-j3-reverb-all-full-1khz-150mv.png) 1.60
+  ([manifest](bench/MANIFEST.md)). Left on the board: d89646c, bypassed.

@@ -3,11 +3,12 @@
 What changed in each version, newest first, in the format of
 [Keep a Changelog](https://keepachangelog.com/). Each section becomes that
 version's release notes: write it for people who play the pedal
-([flowerbox/docs/releasing.md](flowerbox/docs/releasing.md)).
+([flowerbox/docs/releasing.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/releasing.md)).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-27
 
-A mono guitar pedal of time and space: a tape echo and a plate reverb in one.
+The first numbered version: a mono guitar pedal of time and space, a tape echo
+and a plate reverb in one.
 
 - **Three orders** on SW1: delay (echoes that reverberate), bloom (echoes that
   open into reverberation) and reverb (reverberation that echoes). Changing

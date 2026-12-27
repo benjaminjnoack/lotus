@@ -98,15 +98,35 @@ Over USB serial on the kit's J7, SW2 on remote
 .venv/bin/python sim/render.py       # a plucked phrase, as WAVs in build/renders/
 ```
 
-## Versions
+## Download
 
-[CHANGELOG.md](CHANGELOG.md). How to make a release:
-[flowerbox/docs/releasing.md](flowerbox/docs/releasing.md).
+The latest version, ready to flash:
+**[lotus releases](https://github.com/benjaminjnoack/lotus/releases/latest)** (the file ending in
+`-seed3-pedal.bin`). No toolchain needed.
+
+To flash it:
+
+1. **Disconnect or switch off the amp:** flashing and restarting can send
+   loud bursts to the output.
+2. The Seed3 needs the Daisy Bootloader v6.4 in its "external" version, which
+   takes programs over the kit's own USB-C port (J7). If yours is missing:
+   [Install it once](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/flashing.md#install-it-once).
+3. Connect J7 to the computer. Press and release RESET, then tap BOOT while
+   the Seed3's USER LED pulses.
+4. With [dfu-util](https://dfu-util.sourceforge.net/):
+
+```sh
+dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D lotus-v1.0.0-seed3-pedal.bin
+```
+
+"File downloaded successfully" is what counts; an error after it is normal.
+`id` over the remote control reports the version. What changed in each one:
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Build and flash
 
 ```sh
-git clone --recurse-submodules <this repository>   # or, in a clone:
+git clone --recurse-submodules https://github.com/benjaminjnoack/lotus.git   # or, in a clone:
 flowerbox/tools/setup.sh   # once: submodules, libDaisy + DaisySP, bench venv
 make
 make flash                 # over J7, no buttons
@@ -116,9 +136,9 @@ make test                  # the same, then the bench tests
 The pedal runs from SRAM under the Daisy Bootloader. If `make flash` can't
 reach it (another firmware, or a crash), press and release RESET, tap BOOT
 while the Seed3's USER LED pulses, and run it again. `make test` needs the
-bench setup in [flowerbox/docs/testing.md](flowerbox/docs/testing.md).
+bench setup in [flowerbox/docs/testing.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/testing.md).
 
-See [flowerbox/docs/flashing.md](flowerbox/docs/flashing.md). To move to a
+See [flowerbox/docs/flashing.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/flashing.md). To move to a
 newer flowerbox: `flowerbox/tools/update.sh`.
 
 ## Layout

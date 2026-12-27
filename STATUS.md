@@ -60,3 +60,7 @@ commit, what was tried and what happened, with links to the captures in
   and `tools/update.sh`. Standard setup, no amp. `make test`: 52 passed, load
   38.1%, no late blocks ([results](bench/2026-12-27-1355-test-results.csv),
   [manifest](bench/MANIFEST.md)). Not played on this build.
+- 2026-12-27, by 14:02: **1.0.0 released** (flowerbox v0.1.0). The `.bin` from
+  GitHub, flashed over J7: `id` reports `v1.0.0`, 52 passed
+  (`make release-check`, results not saved). Standard setup, no amp. Not
+  played; the effect is the one played earlier today. Left on the board.

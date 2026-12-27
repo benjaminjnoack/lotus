@@ -55,3 +55,8 @@ commit, what was tried and what happened, with links to the captures in
   (`flowerbox/docs/bench.md`, "Guitar rig"). Orders, settings and amp settings
   not recorded. The user asked whether the wobble could be increased: README,
   "Possible enhancements".
+- 2026-12-27 13:52: **moved to flowerbox v0.1.0**, flashed over J7 (0d37d69).
+  The effect is d89646c's, unchanged, and flowerbox differs only in documents
+  and `tools/update.sh`. Standard setup, no amp. `make test`: 52 passed, load
+  38.1%, no late blocks ([results](bench/2026-12-27-1355-test-results.csv),
+  [manifest](bench/MANIFEST.md)). Not played on this build.

@@ -32,10 +32,11 @@ After that come tone → mix with dry → level → limiter.
 | Knob 4 | Space: from separate echoes (fully down) to reverberation (fully up) |
 | Knob 5 | Time: how far away the walls are. Echoes 40 ms to 1 s apart, 200 ms at noon, in a space that grows with them. Turning it bends the pitch slowly, like a motor changing speed |
 | Knob 6 | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
-| Footswitch 1 | Tap tempo: tap twice or more to set the time, up to 2 s. Turning knob 5 takes over again |
+| Footswitch 1 | Each press switches the effect on or off |
+| Footswitch 2 | Tap tempo: tap twice or more to set the time, up to 2 s. Turning knob 5 takes over again |
 | SW1 | Order: delay (lever towards the USB-C ports), bloom (centre), reverb (away from them) |
 | SW2 | Local control (lever away from the USB-C ports) or remote control over USB (towards them) |
-| SW3 | Effect on (lever away from the USB-C ports) or bypass |
+| SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them). Its position decides at power-up |
 | LED1 | Lit while the effect is on |
 | LED2 | Order: blue for delay, green for bloom, red for reverb. It dips once per delay time, from 100 ms up |
 

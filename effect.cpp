@@ -55,7 +55,7 @@ enum Knob
 //   order: SW1. Index 0 (delay) with the lever towards the USB-C ports, 1
 //          (bloom) centre, 2 (reverb) away from them
 //          (flowerbox/docs/pedal-kit.md "Controls in firmware").
-//   tap:   FSW1, tap tempo. The values mean nothing: every change is a tap.
+//   tap:   FSW2, tap tempo. The values mean nothing: every change is a tap.
 enum SettingIndex
 {
     SET_ORDER,
@@ -72,7 +72,7 @@ const char* const kOrderNames[] = {"delay", "bloom", "reverb", nullptr};
 const char* const kTapNames[]   = {"a", "b", nullptr};
 const Setting     kSettings[]   = {
     {"order", Source::kSw1, kOrderNames, BLOOM},
-    {"tap", Source::kFsw1, kTapNames, 0},
+    {"tap", Source::kFsw2, kTapNames, 0},
     {},
 };
 
@@ -158,7 +158,7 @@ float Limit(float x)
 
 // ------------------------------------------------------------- delay time
 
-// VR5 or taps on FSW1, whichever was used last. Update() runs once per
+// VR5 or taps on FSW2, whichever was used last. Update() runs once per
 // audio block, which is 1 ms, and so counts milliseconds.
 class DelayTime
 {
@@ -262,7 +262,7 @@ void SetParams(const Params& p)
     to_space                = sinf(space_angle);
     diffusion               = kMaxDiffusion * k[KNOB_SPACE];
 
-    // VR5: time, 40 ms to 1 s; or FSW1, up to 2 s. Farther walls: later
+    // VR5: time, 40 ms to 1 s; or FSW2, up to 2 s. Farther walls: later
     // echoes and a larger plate, kMinSize at 40 ms to 1 at 1 s.
     const float ms = delay_time.Update(k[KNOB_TIME], p.setting[SET_TAP]);
     delay_ms       = ms;

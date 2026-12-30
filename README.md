@@ -55,9 +55,10 @@ Every knob works on both the echo and the reverb, in every order.
 | Knob 4 (VR4) | Space: from separate echoes (fully down) to reverberation (fully up) |
 | Knob 5 (VR5) | Time: how far away the walls are. The echo comes after 40 ms to 1 s, log scale, 200 ms at noon, and the plate or the bloom grows with it. Bends the pitch when turned |
 | Knob 6 (VR6) | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
-| Footswitch FSW1 | Tap tempo: two or more taps, 40 ms to 2 s apart, set the time. VR5 takes over again when turned |
+| Footswitch FSW1 | Each press switches the effect on or off. Bypass cuts everything and stops a runaway |
+| Footswitch FSW2 | Tap tempo: two or more taps, 40 ms to 2 s apart, set the time. VR5 takes over again when turned |
 | Toggle SW1 (3-position) | Order: delay (lever towards the USB-C ports) / bloom (centre) / reverb (away from them) |
-| Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass. Bypass cuts everything and stops a runaway |
+| Toggle SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them), whatever FSW1 did before. Its position decides at power-up |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
 | LED1 (red) | Lit while the effect is on |
 | LED2 (RGB) | Order: blue delay, green bloom, red reverb. It dips once per delay time, if that is 100 ms or more |
@@ -92,9 +93,9 @@ Over USB serial on the kit's J7, SW2 on remote
 |---------|--------|
 | `id`, `mode`, `get`, `stream <hz>`, `cpu`, `help` | As in flowerbox |
 | `set <knob> <0..1>` | `level`, `mix`, `decay`, `space`, `time` or `tone` |
-| `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
+| `set fx on\|off` | Effect on / bypass (FSW1's and SW3's job in local mode) |
 | `set order delay\|bloom\|reverb` | Order (SW1's job in local mode) |
-| `set tap a\|b` | Each change is one tap (FSW1's job in local mode). After tapping, `time` counts again once it moves by more than 0.02 |
+| `set tap a\|b` | Each change is one tap (FSW2's job in local mode). After tapping, `time` counts again once it moves by more than 0.02 |
 
 ```sh
 .venv/bin/python flowerbox/tools/bench/pedal_remote.py get
@@ -183,7 +184,7 @@ newer flowerbox: `flowerbox/tools/update.sh`.
     perennial's full depth at 1 s. Long times repeat less often, and more
     distant echoes would come back less steady. But a long, steady echo or a
     short, wobbly one would not be possible.
-  - **On a button:** SW4, SW5 or FSW2, all free, stepping through low, medium
+  - **On a button:** SW4 or SW5, both free, stepping through low, medium
     and full at any time setting.
 
 ## Status

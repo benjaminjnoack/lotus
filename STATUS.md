@@ -78,3 +78,15 @@ commit, what was tried and what happened, with links to the captures in
   local mode (user, by 14:01): LED2's dips follow taps on FSW2 without LED1
   changing, and FSW1 switches LED1 without changing the dips. Not checked:
   stopping a runaway with FSW1, a guitar, an amp, how switching sounds.
+- 2026-12-31 14:04-14:13: **new BNC-to-TS bench cables checked** on v2.0.0,
+  already on the board. Standard setup but for those leads, J7 connected, no
+  amp. `make test-only`: 51 passed, 1 skipped (the start-up test), load 38.7%,
+  no late blocks ([results](bench/2026-12-31-1407-test-results-bnc-ts.csv)). Bypass
+  measures as with the old leads
+  ([tone](bench/2026-12-31-1409-j3-bypass-1khz-150mv-bnc-ts.png),
+  [no input](bench/2026-12-31-1409-j3-bypass-no-input-bnc-ts.png),
+  [response against the old leads](bench/2026-12-31-1408-j3-bypass-response-bnc-ts-vs-old-leads.csv)),
+  and flexing the cables caused no dropouts
+  ([60 s](bench/2026-12-31-1411-j3-bypass-1khz-150mv-bnc-ts-wiggle.png),
+  [manifest](bench/MANIFEST.md)). More in flowerbox's `STATUS.md`. Left on the
+  board: v2.0.0.

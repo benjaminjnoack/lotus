@@ -90,3 +90,8 @@ commit, what was tried and what happened, with links to the captures in
   ([60 s](bench/2026-12-31-1411-j3-bypass-1khz-150mv-bnc-ts-wiggle.png),
   [manifest](bench/MANIFEST.md)). More in flowerbox's `STATUS.md`. Left on the
   board: v2.0.0.
+- 2026-12-31 19:36, released 19:47: **2.0.0 released**. The `.bin` GitHub Actions
+  built, downloaded (checksums OK) and flashed over J7 (`make release-check`):
+  `id` reports `v2.0.0`, 52 passed, load 38.5%; results not
+  saved. Standard setup, no amp. Not checked: a guitar, an amp, the controls by
+  hand, flashing it from the Community Garden. Left on the board: this, bypassed.

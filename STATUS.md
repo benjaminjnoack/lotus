@@ -125,3 +125,11 @@ commit, what was tried and what happened, with links to the captures in
     600 Hz and the limiter at 2.2 V failed all six new tests (not committed).
   Not checked: a guitar, an amp, the controls by hand, clicks when turning
   tight or mix. Left on the board: 6ce9f72, effect off.
+- 2027-01-01, by 20:08, user: 3.0.0's firmware source (last flashed: 6ce9f72)
+  "sounds good". Where it was played, settings and amp settings not stated.
+- 2027-01-01, released 20:15: **3.0.0 released** (flowerbox v0.2.0). The `.bin` GitHub
+  Actions built, downloaded (checksums OK) and flashed over J7 (`make
+  release-check`): `id` reports `v3.0.0`, 54 passed, load 38.1%, no late blocks;
+  results not saved. Standard setup, no amp. Not checked: this `.bin` with a
+  guitar or an amp, flashing it from the Community Garden. Left on the board:
+  3.0.0.

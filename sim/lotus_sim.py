@@ -13,7 +13,7 @@ import numpy as np
 FS = 48000
 FULL_SCALE = 2.94
 ORDERS = ["delay", "bloom", "reverb"]
-KNOBS = ["level", "mix", "decay", "space", "time", "tone"]
+KNOBS = ["tight", "time", "decay", "space", "tone", "mix"]
 TOP = Path(__file__).resolve().parent.parent
 _dir = tempfile.TemporaryDirectory(prefix="lotus-sim-")
 _lib = None
@@ -35,7 +35,7 @@ def ms_knob(ms):
 
 
 class Pedal:
-    """A freshly started pedal, wet only, tone open, level at noon."""
+    """A freshly started pedal, wet only, full bass, tone open."""
 
     _count = 0
 
@@ -48,8 +48,8 @@ class Pedal:
         shutil.copy(_lib, path)
         self.lib = ctypes.CDLL(str(path))
         path.unlink()
-        self.c = {"level": 0.5, "mix": 1.0, "decay": 0.5, "space": 0.5, "time": 0.5,
-                  "tone": 1.0, "order": "bloom", "tap": 0, "fx": True}
+        self.c = {"tight": 0.0, "time": 0.5, "decay": 0.5, "space": 0.5, "tone": 1.0,
+                  "mix": 1.0, "order": "bloom", "tap": 0, "fx": True}
         self.lib.sim_init()
         self.set(**controls)
         self.run(np.zeros(3 * FS))  # let the time settle

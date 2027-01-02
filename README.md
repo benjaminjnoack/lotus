@@ -49,20 +49,25 @@ Every knob works on both the echo and the reverb, in every order.
 
 | Control | Function |
 |---------|----------|
-| Knob 1 (VR1) | Level while the effect is on, dry and wet together: silent fully down, 0 dB at noon, +12 dB fully up. The output is clean up to 1.0 V peak and limited to 1.5 V. As the other pedals |
-| Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = echo and reverb only. Equal-power |
+| Knob 1 (VR1) | Tight: high-pass into echo and reverb, 20 Hz (full bass) to 800 Hz. The dry guitar keeps its bass. It acts on what you play next: what is already sounding, and a runaway, stay as they are |
+| Knob 2 (VR2) | Time: how far away the walls are. The echo comes after 40 ms to 1 s, log scale, 200 ms at noon, and the plate or the bloom grows with it. Bends the pitch when turned |
 | Knob 3 (VR3) | Decay: how long it all lasts, 0.3 s to 10 s (RT60), log scale; about a quarter longer in delay, whose echoes die away in the plate. Turning the time hardly changes it. **It runs away in the last tenth:** the echo feeds itself, even from the noise, and sounds until you turn VR3 down or switch the effect off |
 | Knob 4 (VR4) | Space: from separate echoes (fully down) to reverberation (fully up) |
-| Knob 5 (VR5) | Time: how far away the walls are. The echo comes after 40 ms to 1 s, log scale, 200 ms at noon, and the plate or the bloom grows with it. Bends the pitch when turned |
-| Knob 6 (VR6) | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
+| Knob 5 (VR5) | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
+| Knob 6 (VR6) | Mix: the volume of echo and reverb. Fully down = dry. Up to noon the dry guitar stays as loud as in bypass while they come up; from noon on it fades out. Fully clockwise = echo and reverb only |
 | Footswitch FSW1 | Each press switches the effect on or off. Bypass cuts everything and stops a runaway |
-| Footswitch FSW2 | Tap tempo: two or more taps, 40 ms to 2 s apart, set the time. VR5 takes over again when turned |
+| Footswitch FSW2 | Tap tempo: two or more taps, 40 ms to 2 s apart, set the time. VR2 takes over again when turned |
 | Toggle SW1 (3-position) | Order: delay (lever towards the USB-C ports) / bloom (centre) / reverb (away from them) |
 | Toggle SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them), whatever FSW1 did before. Its position decides at power-up |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
 | LED1 (red) | Lit while the effect is on |
 | LED2 (RGB) | Order: blue delay, green bloom, red reverb. It dips once per delay time, if that is 100 ms or more |
 | Seed3 user LED (on the module) | Remote-control traffic |
+
+The knobs are in the order of the signal chain, as on perennial. There is no
+level knob: the dry guitar is as loud as in bypass up to noon on the mix, and
+the mix sets the volume of echo and reverb. The output is clean up to 1.0 V
+peak and limited to 1.5 V.
 
 Connections: guitar into IN LEFT (J2); OUT LEFT (J3) and OUT RIGHT (J5)
 carry the same signal. 9 V centre-negative supply on the barrel jack.
@@ -92,7 +97,7 @@ Over USB serial on the kit's J7, SW2 on remote
 | Command | Effect |
 |---------|--------|
 | `id`, `mode`, `get`, `stream <hz>`, `cpu`, `help` | As in flowerbox |
-| `set <knob> <0..1>` | `level`, `mix`, `decay`, `space`, `time` or `tone` |
+| `set <knob> <0..1>` | `tight`, `time`, `decay`, `space`, `tone` or `mix` |
 | `set fx on\|off` | Effect on / bypass (FSW1's and SW3's job in local mode) |
 | `set order delay\|bloom\|reverb` | Order (SW1's job in local mode) |
 | `set tap a\|b` | Each change is one tap (FSW2's job in local mode). After tapping, `time` counts again once it moves by more than 0.02 |
@@ -180,7 +185,7 @@ newer flowerbox: `flowerbox/tools/update.sh`.
   limit. It adds up with every repeat, so short times with a long decay can
   take the least, and it reaches the reverb in bloom and reverb. Two ways to
   offer more, neither tried:
-  - **With Time (VR5), on a curve:** as now up to about noon, then rising to
+  - **With Time (VR2), on a curve:** as now up to about noon, then rising to
     perennial's full depth at 1 s. Long times repeat less often, and more
     distant echoes would come back less steady. But a long, steady echo or a
     short, wobbly one would not be possible.

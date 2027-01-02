@@ -81,7 +81,7 @@ def test_decay_holds_whatever_the_time(order):
 @pytest.mark.parametrize("order", ORDERS)
 def test_runaway_is_bounded(order):
     """Loud noise into full decay, turning Time and Space, then silence."""
-    p = Pedal(order=order, decay=1.0, level=1.0)
+    p = Pedal(order=order, decay=1.0, mix=0.5)
     rng = np.random.default_rng(2)
     peak = 0
     for i in range(12):
@@ -89,9 +89,8 @@ def test_runaway_is_bounded(order):
         y = p.run(rng.uniform(-1, 1, 2 * FS) * (2.9 if i < 6 else 0))
         assert np.all(np.isfinite(y))
         peak = max(peak, np.max(np.abs(y)))
-    p.set(level=0.25)
     quiet = np.max(np.abs(p.run(np.zeros(5 * FS))))
-    print(order, "peak", round(peak, 3), "runaway at -12 dB", round(quiet, 3))
+    print(order, "peak", round(peak, 3), "runaway", round(quiet, 3))
     assert peak <= 1.5 and quiet < 1.0
 
 

@@ -1,6 +1,7 @@
 // lotus: a mono pedal of time and space. A tape echo and a plate reverb,
 // put together in three ways by SW1. The interface is
-// flowerbox/core/effect.h; the controls follow perennial's and verb-garden's.
+// flowerbox/core/effect.h. The knobs are in perennial's order, that of the
+// signal chain, VR1 to VR6: tight, time, decay, space, tone, mix.
 //
 //   delay  (blue):  the space is far away. The note stays dry; its echoes
 //                   come back reverberating.
@@ -21,7 +22,8 @@
 // and in bloom the tape's feedback goes through the diffuser. There is one
 // tape, one plate and one diffuser, always running; SW1 moves the gains above
 // in 20 ms, so changing order keeps the echoes and the tail. With Space at 0
-// all three are the same tape echo.
+// all three are the same tape echo. The input, "in" above, comes through the
+// tight knob's high-pass; after "heard" come tone, mix with dry, limiter.
 //
 // While the effect is off nothing goes in and the feedback is off, so
 // everything empties: switching on starts clean, and switching off stops a
@@ -39,16 +41,16 @@ using namespace daisysp;
 namespace effect
 {
 const char* const kKnobNames[kNumKnobs]
-    = {"level", "mix", "decay", "space", "time", "tone"};
+    = {"tight", "time", "decay", "space", "tone", "mix"};
 
 enum Knob
 {
-    KNOB_LEVEL, // VR1, pot[0]
-    KNOB_MIX,   // VR2, pot[1]
+    KNOB_TIGHT, // VR1, pot[0]
+    KNOB_TIME,  // VR2, pot[1]
     KNOB_DECAY, // VR3, pot[2]
     KNOB_SPACE, // VR4, pot[3]
-    KNOB_TIME,  // VR5, pot[4]
-    KNOB_TONE,  // VR6, pot[5]
+    KNOB_TONE,  // VR5, pot[4]
+    KNOB_MIX,   // VR6, pot[5]
 };
 
 // Settings (flowerbox/core/effect.h), in Params::setting order:
@@ -123,21 +125,20 @@ constexpr float kFullScaleVolts = 2.94f;
 constexpr float kLevelKnee      = 1.0f / kFullScaleVolts;
 constexpr float kLevelMax       = 1.5f / kFullScaleVolts;
 // The plate saturates towards this, like the tape. A steady tone adds up in
-// it: without this, a runaway or a long decay came to 0.8 to 1.2 V at J3 with
-// the level at noon (delay; bench, 2026-12-27). Normal playing, 0.15 V, stays
+// it: without this, a runaway or a long decay came to 0.8 to 1.2 V at J3
+// (delay; bench, 2026-12-27). Normal playing, 0.15 V, stays
 // almost clean.
 constexpr float kPlateMax = 0.7f / kFullScaleVolts;
 
-float          level     = 1.0f; // output level (VR1)
-float          dry_gain  = 1.0f; // equal-power mix (VR2)
+float          dry_gain  = 1.0f; // mix (VR6)
 float          wet_gain  = 0.0f;
-float          loop_gain = 0.0f; // the tape's feedback (VR3, VR5)
+float          loop_gain = 0.0f; // the tape's feedback (VR3, VR2)
 float          to_echo   = 1.0f; // cos and sin of Space (VR4)
 float          to_space  = 0.0f;
 float          diffusion = 0.0f;
-lotus::OnePole low_cut;       // keeps DC out of the tape
+lotus::OnePole tight;         // high-pass into tape and plate (VR1)
 lotus::OnePole plate_low_cut;
-lotus::OnePole tone;          // low-pass on the wet signal (VR6)
+lotus::OnePole tone;          // low-pass on the wet signal (VR5)
 
 // Knob 0..1 -> value on a logarithmic scale from lo to hi
 float KnobToLog(float knob, float lo, float hi)
@@ -158,7 +159,7 @@ float Limit(float x)
 
 // ------------------------------------------------------------- delay time
 
-// VR5 or taps on FSW2, whichever was used last. Update() runs once per
+// VR2 or taps on FSW2, whichever was used last. Update() runs once per
 // audio block, which is 1 ms, and so counts milliseconds.
 class DelayTime
 {
@@ -174,7 +175,7 @@ class DelayTime
                 Tap(knob);
             last_tap_ = tap;
         }
-        // VR5 takes over from the taps once it is really turned; otherwise
+        // VR2 takes over from the taps once it is really turned; otherwise
         // it only has to move by more than its noise.
         if(fabsf(knob - held_knob_) > (tapped_ ? 0.02f : 0.003f))
         {
@@ -238,7 +239,6 @@ void Init(float sample_rate)
     tape.Init(tape_memory);
     plate.Init(plate_memory);
     diffuser.Init(diffuser_memory);
-    low_cut.SetFreq(20.0f);
     plate_low_cut.SetFreq(kPlateLowCutHz);
 }
 
@@ -247,22 +247,11 @@ void SetParams(const Params& p)
     const float* k = p.knob;
     order          = p.setting[SET_ORDER];
 
-    // VR1: level, a square law: silent fully down, 0 dB at noon, +12 dB
-    // fully up, as on the other pedals.
-    level = 4.0f * k[KNOB_LEVEL] * k[KNOB_LEVEL];
+    // VR1: tight. Fully down = full bass (20 Hz, which also keeps DC out of
+    // the tape), fully clockwise = 800 Hz, as on perennial.
+    tight.SetFreq(KnobToLog(k[KNOB_TIGHT], 20.0f, 800.0f));
 
-    // VR2: mix, equal-power, as on the other pedals.
-    const float mix_angle = k[KNOB_MIX] * HALFPI_F;
-    dry_gain              = cosf(mix_angle);
-    wet_gain              = sinf(mix_angle);
-
-    // VR4: space, from echo to reverberation
-    const float space_angle = k[KNOB_SPACE] * HALFPI_F;
-    to_echo                 = cosf(space_angle);
-    to_space                = sinf(space_angle);
-    diffusion               = kMaxDiffusion * k[KNOB_SPACE];
-
-    // VR5: time, 40 ms to 1 s; or FSW2, up to 2 s. Farther walls: later
+    // VR2: time, 40 ms to 1 s; or FSW2, up to 2 s. Farther walls: later
     // echoes and a larger plate, kMinSize at 40 ms to 1 at 1 s.
     const float ms = delay_time.Update(k[KNOB_TIME], p.setting[SET_TAP]);
     delay_ms       = ms;
@@ -287,8 +276,21 @@ void SetParams(const Params& p)
     loop_gain = gain * tape.Makeup();
     plate.SetRt60(plate_rt60);
 
-    // VR6: tone. Fully down = dark (800 Hz), fully clockwise = bright (12 kHz).
+    // VR4: space, from echo to reverberation
+    const float space_angle = k[KNOB_SPACE] * HALFPI_F;
+    to_echo                 = cosf(space_angle);
+    to_space                = sinf(space_angle);
+    diffusion               = kMaxDiffusion * k[KNOB_SPACE];
+
+    // VR5: tone. Fully down = dark (800 Hz), fully clockwise = bright (12 kHz).
     tone.SetFreq(KnobToLog(k[KNOB_TONE], 800.0f, 12000.0f));
+
+    // VR6: mix, the volume of echo and reverb, as on perennial. Up to noon
+    // the dry signal stays at 0 dB and the wet comes up to 0 dB; from there
+    // the dry signal fades out.
+    const float m = 2.0f * k[KNOB_MIX];
+    dry_gain      = fminf(2.0f - m, 1.0f);
+    wet_gain      = fminf(m, 1.0f);
 }
 
 float Process(float in)
@@ -305,7 +307,7 @@ float Process(float in)
 
     tape.Move();
     diffuser.Move();
-    const float x        = gate * low_cut.High(in);
+    const float x        = gate * tight.High(in);
     const float echo     = tape.Heard();
     const float repeat   = diffuser.Process(tape.Early(diffuser.Delay()), gate * b * diffusion);
     const float to_plate = plate_low_cut.High(d * gate * echo + r * x);
@@ -315,7 +317,7 @@ float Process(float in)
     tape.Write((d + b + r * to_echo) * x + gate * (r * cloud + loop_gain * repeat));
 
     const float wet = tone.Low((d * to_echo + b + r) * echo + cloud);
-    return Limit((dry_gain * in + wet_gain * wet) * level);
+    return Limit(dry_gain * in + wet_gain * wet);
 }
 
 // The delay lines are in the SDRAM, and one burst of work on that per audio

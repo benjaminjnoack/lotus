@@ -347,36 +347,60 @@ def test_echo_distortion(pedal, bench, check):
     check("thd_pct", bench.tone(settle=1)["thd"] * 100, 0, 2.5)
 
 
-def test_level_knob(pedal, bench, check):
-    """The level knob follows its square law, 0 dB at noon, and at full
-    level normal playing (0.6 V) is still below the limiter."""
-    pedal.set("mix", 0.0)
+@pytest.mark.parametrize("mix,dry,echo", [(0.25, 1, 0.5), (0.5, 1, 1), (0.75, 0.5, 1)])
+def test_mix(pedal, bench, check, mix, dry, echo):
+    """Up to noon the dry signal stays as in bypass and the echo comes up;
+    from there the dry signal fades out. The dry signal's height is relative
+    to bypass, the echo's to the one with the mix full up."""
+    period = 0.8
+    only_echo = envelope(bench.dev, period, periods=2)[0][0]
     pedal.set("fx", "off")
-    bypass = bench.tone()["gain_db"]
+    bypass = envelope(bench.dev, period)[0][0]
     pedal.set("fx", "on")
-    for level, want, thd in ((0.25, -12.04, 0.6), (0.5, 0, 0.15), (1.0, 12.04, 0.15)):
-        pedal.set("level", level)
-        r = bench.tone()
-        check(f"{level:g}_db", r["gain_db"] - bypass, want - 0.1, want + 0.1)
-        check(f"{level:g}_thd_pct", r["thd"] * 100, 0, thd)
-
-
-@pytest.mark.parametrize("mix", [0.0, 1.0])
-def test_level_down_is_silent(pedal, bench, check, mix):
     pedal.set("mix", mix)
-    pedal.set("level", 0.0)
-    check("rms_v", bench.tone()["rms_ac"], 0, 0.002)
+    env, fs = envelope(bench.dev, period, periods=2)
+    # The envelope starts at the louder one. The tape's low cut takes a little
+    # off the echo, so at noon that is still the dry signal.
+    if mix > 0.5:
+        got = echo_at(env, fs, 1000 * period - 200, 0.03)[1], env[0]
+    else:
+        got = env[0], echo_at(env, fs, 200, 0.1)[1]
+    check("dry", got[0] / bypass, dry - 0.03, dry + 0.03)
+    check("echo", got[1] / only_echo, echo - 0.03, echo + 0.03)
 
 
-def test_level_is_limited(pedal, bench, check):
-    """A 1.3 V input with the level full up: the limiter flattens the output
-    at 1.5 V (1.53 at J3 with the leads' +0.2 dB), so its rms can't pass that.
-    The codec's filter overshoots sharp edges, so the peak can."""
+@pytest.mark.parametrize("order", ["bloom", "reverb"])
+def test_tight(pedal, noise, check, order):
+    """High-pass into the tape and, in reverb, the plate: 20 to 800 Hz,
+    against its design. The dry signal doesn't go through it."""
+    pedal.set("order", order)
+    if order == "reverb":
+        pedal.set("space", 1.0)
+    noise.play(60, 8000)
+    full_bass = noise.power(settle=1.5)
+    f = noise.freqs
+    for knob in (0.5, 1.0):
+        pedal.set("tight", knob)
+        want = full_bass * np.abs((1 - one_pole(f, 20 * 40 ** knob)) / (1 - one_pole(f, 20))) ** 2
+        err = band_errors(f, noise.power(settle=1.5), want)
+        check(f"{knob:g}_error_db", np.max(np.abs(err)), 0, 0.7 if order == "bloom" else 3)
     pedal.set("mix", 0.0)
-    pedal.set("level", 1.0)
-    r = bench.tone(amp=1.3)
-    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 1.0, 2.3)
-    check("rms_v", r["rms_ac"], 0.7, 1.57)
+    dry = noise.power()
+    pedal.set("fx", "off")
+    check("dry_error_db", np.max(np.abs(band_errors(f, dry, noise.power()))), 0, 0.1)
+
+
+def test_output_is_limited(pedal, bench, check):
+    """A 1.3 V input with the mix at noon and a long decay after 40 ms, which
+    adds up at 1 kHz: the limiter flattens the output at 1.5 V (1.53 at J3
+    with the leads' +0.2 dB), so its rms can't pass that. The codec's filter
+    overshoots sharp edges, so the peak can."""
+    pedal.set("time", 0.0)
+    pedal.set("decay", 0.8)
+    pedal.set("mix", 0.5)
+    r = bench.tone(amp=1.3, settle=3)
+    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 1.2, 2.3)
+    check("rms_v", r["rms_ac"], 0.9, 1.57)
 
 
 # ----------------------------------------------------------- noise and load

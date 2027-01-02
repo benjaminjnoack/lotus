@@ -20,27 +20,27 @@ With the space knob fully down, all three are the same tape echo. Turning it up 
 
 Simply swapping a delay and a reverb changes almost nothing, because either order gives nearly the same sound. That is why the orders here differ in what you hear, and not only in which effect comes first.
 
-After that come tone → mix with dry → level → limiter.
+Before all that comes tight, and after it tone → mix with dry → limiter. The knobs are in the same order.
 
 ## Controls
 
 | Control | What it does |
 |---------|--------------|
-| Knob 1 | Level: silent fully down, same level as the dry guitar at noon, +12 dB fully up |
-| Knob 2 | Mix, from dry to echo and reverb only |
+| Knob 1 | Tight: cuts the bass going into echo and reverb, from 20 Hz (full bass) to 800 Hz. The dry guitar keeps its bass |
+| Knob 2 | Time: how far away the walls are. Echoes 40 ms to 1 s apart, 200 ms at noon, in a space that grows with them. Turning it bends the pitch slowly, like a motor changing speed |
 | Knob 3 | Decay: how long it all lasts, 0.3 to 10 s. Changing the time hardly changes it |
 | Knob 4 | Space: from separate echoes (fully down) to reverberation (fully up) |
-| Knob 5 | Time: how far away the walls are. Echoes 40 ms to 1 s apart, 200 ms at noon, in a space that grows with them. Turning it bends the pitch slowly, like a motor changing speed |
-| Knob 6 | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
+| Knob 5 | Tone: low-pass on echo and reverb, 800 Hz (dark) to 12 kHz (bright) |
+| Knob 6 | Mix: the volume of echo and reverb. Up to noon the dry guitar stays at full volume; from there it fades out, to echo and reverb only fully up |
 | Footswitch 1 | Each press switches the effect on or off |
-| Footswitch 2 | Tap tempo: tap twice or more to set the time, up to 2 s. Turning knob 5 takes over again |
+| Footswitch 2 | Tap tempo: tap twice or more to set the time, up to 2 s. Turning knob 2 takes over again |
 | SW1 | Order: delay (lever towards the USB-C ports), bloom (centre), reverb (away from them) |
 | SW2 | Local control (lever away from the USB-C ports) or remote control over USB (towards them) |
 | SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them). Its position decides at power-up |
 | LED1 | Lit while the effect is on |
 | LED2 | Order: blue for delay, green for bloom, red for reverb. It dips once per delay time, from 100 ms up |
 
-**It runs away in the last tenth of the decay knob, in every order.** The echoes feed themselves, even with nothing plugged in, and keep sounding until you turn the knob down or switch the effect off. With the level at noon that settles at about three to five times normal playing level. With the level fully up it is much louder, so turn the level down before you try it.
+**It runs away in the last tenth of the decay knob, in every order.** The echoes feed themselves, even with nothing plugged in, and keep sounding until you turn the knob down or switch the effect off. With the mix at noon or above that settles at about three to five times normal playing level, so turn the mix down before you try it.
 
 The limiter leaves the output alone up to 1 V peak and holds it to about 1.5 V. Bypass cuts the echoes and the reverb.
 

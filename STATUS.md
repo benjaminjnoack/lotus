@@ -95,3 +95,33 @@ commit, what was tried and what happened, with links to the captures in
   `id` reports `v2.0.0`, 52 passed, load 38.5%; results not
   saved. Standard setup, no amp. Not checked: a guitar, an amp, the controls by
   hand, flashing it from the Community Garden. Left on the board: this, bypassed.
+- 2027-01-01 19:24-19:34: **knobs in signal-chain order, tight instead of level,
+  and the mix as the volume of echo and reverb**, as on perennial 3.0.0
+  (7af4f81, flashed over J7; 6ce9f72 has the same firmware source). Standard
+  setup, no amp.
+  - `make test` on 6ce9f72: 54 passed, load 38.2%, no late blocks
+    ([results](bench/2027-01-01-1932-test-results.csv), [manifest](bench/MANIFEST.md)).
+  - Mix at 0.25, 0.5 and 0.75: dry 1.00, 1.00, 0.50 of bypass; echo 0.50, 1.00,
+    1.00 of what it is fully up. Tight within 0.3 dB of its design in bloom,
+    0.45 in reverb; not measured in delay. The dry signal doesn't change.
+  - **Peak output at J3**, 7af4f81, mix at noon, tight down, tone full up, 1 kHz.
+    Echoes and dry signal add up or cancel depending on the frequency, so the
+    worst case may be higher:
+
+    | State | delay | bloom | reverb |
+    |---|---|---|---|
+    | [Bypass](bench/2027-01-01-1926-j3-bypass-150mv.png), 150 mV in | 0.155 V | | |
+    | All at noon, 150 mV in | [0.17](bench/2027-01-01-1926-j3-delay-noon-150mv.png) | [0.21](bench/2027-01-01-1926-j3-bloom-noon-150mv.png) | [0.25](bench/2027-01-01-1926-j3-reverb-noon-150mv.png) |
+    | Decay 0.9, space full, 40 ms, 150 mV in | [0.69](bench/2027-01-01-1926-j3-delay-loudest-150mv.png) | [0.41](bench/2027-01-01-1926-j3-bloom-loudest-150mv.png) | [0.38](bench/2027-01-01-1927-j3-reverb-loudest-150mv.png) |
+    | Runaway, no input, space at noon, 40 ms | [0.36](bench/2027-01-01-1926-j3-delay-runaway-no-input.png) | [0.37](bench/2027-01-01-1926-j3-bloom-runaway-no-input.png) | [0.48](bench/2027-01-01-1927-j3-reverb-runaway-no-input.png) |
+    | Runaway started by a 700 Hz tone, mix full up (`test_runaway`) | 0.69 | 0.41 | 0.48 |
+
+  - **Noise without input**, time and space at noon, mV rms
+    ([results](bench/2027-01-01-1933-noise-no-input.csv)): bypass 0.21, mix down
+    0.21. Mix at noon: 0.24 to 0.25 with the decay at noon, 0.27 to 0.29 at 0.8.
+    Mix full up, decay 0.8: 0.22 to 0.24. At noon the input's hiss is heard
+    dry and wet, as on perennial, where the user accepted it.
+  - **The tests can fail:** a build with the old equal-power mix, tight only to
+    600 Hz and the limiter at 2.2 V failed all six new tests (not committed).
+  Not checked: a guitar, an amp, the controls by hand, clicks when turning
+  tight or mix. Left on the board: 6ce9f72, effect off.

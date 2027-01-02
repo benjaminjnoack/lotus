@@ -383,7 +383,7 @@ def test_tight(pedal, noise, check, order):
         pedal.set("tight", knob)
         want = full_bass * np.abs((1 - one_pole(f, 20 * 40 ** knob)) / (1 - one_pole(f, 20))) ** 2
         err = band_errors(f, noise.power(settle=1.5), want)
-        check(f"{knob:g}_error_db", np.max(np.abs(err)), 0, 0.7 if order == "bloom" else 3)
+        check(f"{knob:g}_error_db", np.max(np.abs(err)), 0, 0.5 if order == "bloom" else 1)
     pedal.set("mix", 0.0)
     dry = noise.power()
     pedal.set("fx", "off")
@@ -391,16 +391,14 @@ def test_tight(pedal, noise, check, order):
 
 
 def test_output_is_limited(pedal, bench, check):
-    """A 1.3 V input with the mix at noon and a long decay after 40 ms, which
-    adds up at 1 kHz: the limiter flattens the output at 1.5 V (1.53 at J3
-    with the leads' +0.2 dB), so its rms can't pass that. The codec's filter
-    overshoots sharp edges, so the peak can."""
-    pedal.set("time", 0.0)
-    pedal.set("decay", 0.8)
-    pedal.set("mix", 0.5)
-    r = bench.tone(amp=1.3, settle=3)
-    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 1.2, 2.3)
-    check("rms_v", r["rms_ac"], 0.9, 1.57)
+    """A 2.5 V input, dry, the loudest that doesn't depend on phases: the
+    limiter flattens the output at 1.5 V (1.53 at J3 with the leads' +0.2 dB),
+    so its rms can't pass that. The codec's filter overshoots sharp edges, so
+    the peak can."""
+    pedal.set("mix", 0.0)
+    r = bench.tone(amp=2.5)
+    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 1.4, 2.3)
+    check("rms_v", r["rms_ac"], 1.1, 1.57)
 
 
 # ----------------------------------------------------------- noise and load
